@@ -1,0 +1,493 @@
+/* Pocheo Tracker Custom Styles */
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-up {
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pulse-success {
+    animation: pulseSuccess 2s infinite;
+}
+
+@keyframes pulseSuccess {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Glass Effect */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Profile Image Upload */
+.profile-upload-container {
+    position: relative;
+    display: inline-block;
+}
+
+.profile-upload-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.profile-upload-container:hover .profile-upload-overlay {
+    opacity: 1;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Budget Progress Bars */
+.budget-progress {
+    transition: all 0.3s ease;
+}
+
+.budget-progress-danger {
+    background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+.budget-progress-warning {
+    background: linear-gradient(90deg, #f59e0b, #d97706);
+}
+
+.budget-progress-success {
+    background: linear-gradient(90deg, #10b981, #059669);
+}
+
+/* AI Chat Interface */
+.ai-chat-message {
+    animation: messageSlide 0.3s ease-out;
+}
+
+@keyframes messageSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.ai-chat-user {
+    background: #3b82f6;
+    color: white;
+    margin-left: 20%;
+}
+
+.ai-chat-assistant {
+    background: #f1f5f9;
+    color: #1f2937;
+    margin-right: 20%;
+}
+
+.ai-typing {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 16px;
+    background: #f1f5f9;
+    border-radius: 18px;
+    margin-right: 20%;
+}
+
+.ai-typing-dot {
+    width: 6px;
+    height: 6px;
+    background: #6b7280;
+    border-radius: 50%;
+    animation: typingDots 1.4s infinite;
+}
+
+.ai-typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.ai-typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typingDots {
+
+    0%,
+    60%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    30% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Charts customization */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* Expense item hover effects */
+.expense-item {
+    transition: all 0.2s ease;
+}
+
+.expense-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Budget goal progress */
+.goal-progress {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+}
+
+.goal-progress::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* Notification styles */
+.notification {
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.hide {
+    transform: translateX(400px);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .glass-effect {
+        backdrop-filter: blur(5px);
+    }
+
+    .ai-chat-user,
+    .ai-chat-assistant {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+}
+
+/* Currency badge styles */
+.currency-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.currency-badge.xof {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.currency-badge.eur {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.currency-badge.usd {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.currency-badge.gbp {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+.currency-badge.jpy {
+    background: #f3e8ff;
+    color: #7c2d12;
+}
+
+.currency-badge.ngn {
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.currency-badge.ghs {
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+/* Category badges */
+.category-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.category-badge.emerald {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.category-badge.cyan {
+    background: #cffafe;
+    color: #155e75;
+}
+
+.category-badge.purple {
+    background: #e9d5ff;
+    color: #581c87;
+}
+
+.category-badge.amber {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.category-badge.red {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.category-badge.pink {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+.category-badge.indigo {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.category-badge.gray {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+/* Loading states */
+.loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.loading-dots {
+    display: inline-flex;
+    gap: 0.25rem;
+}
+
+.loading-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: currentColor;
+    border-radius: 50%;
+    animation: loadingDots 1.4s infinite;
+}
+
+.loading-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.loading-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes loadingDots {
+
+    0%,
+    80%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    40% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Success states */
+.success-checkmark {
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid #10b981;
+    border-radius: 50%;
+    position: relative;
+}
+
+.success-checkmark::after {
+    content: '';
+    position: absolute;
+    left: 0.25rem;
+    top: 0.125rem;
+    width: 0.375rem;
+    height: 0.75rem;
+    border: solid #10b981;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Floating action button */
+.fab {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    z-index: 40;
+}
+
+.fab:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Custom toggle switch */
+.toggle-switch {
+    position: relative;
+    width: 3rem;
+    height: 1.5rem;
+    background: #d1d5db;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.toggle-switch.active {
+    background: #10b981;
+}
+
+.toggle-switch::before {
+    content: '';
+    position: absolute;
+    top: 0.125rem;
+    left: 0.125rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.3s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.toggle-switch.active::before {
+    transform: translateX(1.5rem);
+}
