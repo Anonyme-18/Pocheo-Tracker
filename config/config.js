@@ -4,7 +4,7 @@ const config = {
     // API Configuration
     api: {
 
-        geminiApiKey: 'AIzaSyBNl6mRWsFyFyinvw81TJEMO3EMyF5snss', // TODO: Add your Gemini API key here
+        geminiApiKey: '', // TODO: Add your Gemini API key here
         geminiEndpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent',
     },
 
@@ -135,4 +135,5 @@ const config = {
         darkMode: false, // Future feature
         notifications: true
     }
+
 };
